@@ -1,0 +1,28 @@
+# Mai versionare: segreti, configurazioni, dati grezzi
+*.ovpn
+*.env
+.env*
+*.key
+*.pem
+*.p12
+*.pfx
+id_*
+*.kdbx
+*.csv
+*.vcf
+*.pcap
+*.pcapng
+# Output di scansioni (contengono IP/MAC reali): anonimizzali a mano prima
+*.gnmap
+*.nmap
+*.xml
+scan*/
+# Immagini: possono contenere seriali, MAC, IP, metadati EXIF
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.heic
+# Varie
+.DS_Store
+*.swp

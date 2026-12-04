@@ -1,0 +1,40 @@
+# gitleaks rules for this repo: default rules (tokens, API keys, ...) plus real network data.
+# Use ONLY documentation addresses in examples:
+#   IPv4: 192.0.2.0/24, 198.51.100.0/24, 203.0.113.0/24   IPv6: 2001:db8::/32   MAC: 00:00:5e:00:53:xx
+# Personal strings (home IP, SSIDs, name, email...) live OUTSIDE the repo in
+# ~/.config/home-security-audit/forbidden.txt and are checked by scripts/pre-commit.sh.
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "mac-address"
+description = "MAC address (identifies devices; a BSSID can geolocate a network)"
+regex = '''\b[0-9A-Fa-f]{2}(?:[:-][0-9A-Fa-f]{2}){5}\b'''
+[[rules.allowlists]]
+regexes = ['''(?i)\b(?:00[:-]){5}00\b''', '''(?i)\b(?:aa[:-]){5}aa\b''', '''(?i)\b(?:xx[:-]){5}xx\b''', '''(?i)\b00[:-]00[:-]5e[:-]00[:-]53[:-]''']
+
+[[rules]]
+id = "ipv4-non-documentazione"
+description = "Real IPv4: use 192.0.2.x / 198.51.100.x / 203.0.113.x"
+regex = '''\b(?:(?:25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(?:25[0-5]|2[0-4]\d|1?\d?\d)\b'''
+[[rules.allowlists]]
+regexes = [
+  '''^192\.0\.2\.''', '''^198\.51\.100\.''', '''^203\.0\.113\.''',
+  '''^127\.0\.0\.\d+$''', '''^0\.0\.0\.0$''', '''^255\.255\.255\.\d+$''',
+  '''^224\.0\.0\.251$''', '''^239\.255\.255\.250$''',
+  # well-known public resolvers, fine to mention
+  '''^(?:9\.9\.9\.9|149\.112\.112\.112|1\.1\.1\.1|8\.8\.8\.8)$''', '''^100\.100\.100\.100$''',
+]
+
+[[rules]]
+id = "ipv6-globale"
+description = "Real global IPv6: use 2001:db8::/32"
+regex = '''\b2[0-9a-fA-F]{3}:[0-9a-fA-F]{1,4}:[0-9a-fA-F:]{2,}\b'''
+[[rules.allowlists]]
+regexes = ['''(?i)^2001:db8:''', '''(?i)^2620:fe::''']
+
+[[rules]]
+id = "ssid-default-swisscom"
+description = "Default ISP SSID like WN-XXXXXX (derived from the router MAC)"
+regex = '''\b(?:WN|visitor)-[0-9A-Fa-f]{6}\b'''

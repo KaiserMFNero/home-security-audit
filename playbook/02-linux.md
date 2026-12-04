@@ -34,6 +34,18 @@ Commands for systemd-based distros; adapt package commands (pacman / apt / dnf).
 ## 7. Screen lock, firmware
 - Screen lock on idle; optional BIOS/UEFI password; Secure Boot if the distro supports it.
 
+## 8. Optional: full audit with Lynis
+[Lynis](https://github.com/CISOfy/lynis) checks hundreds of settings and prints warnings, suggestions
+and a hardening index.
+```sh
+sudo pacman -S lynis    # or: sudo apt install lynis / sudo dnf install lynis
+sudo lynis audit system
+# details: /var/log/lynis.log, /var/log/lynis-report.dat
+```
+- Keep reports in the **private journal** (they describe the machine).
+- Claude: start from the *Warnings*, then *Suggestions* relevant to the threat model; explain each
+  before changing anything. A higher index is not the goal — removing real risks is.
+
 ## Concepts to study
 LUKS vs file-level encryption, least privilege (docker group!), listening sockets, SSH key passphrases,
 distribution security trackers / CVEs.

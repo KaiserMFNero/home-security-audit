@@ -40,5 +40,19 @@ Templates for the private journal: [`templates/`](templates/).
 - **Write decisions down.** Why you did (or didn't) do something matters as much as the setting itself.
 - **Never publish findings.** IPs, MACs, Wi-Fi names, serials, "what is still unprotected" — all stay private.
 
+## Further resources
+This playbook is the guided, explain-first layer. These projects go deeper on single areas:
+
+| Area | Project | How it fits |
+|---|---|---|
+| Windows settings audit | [HardeningKitty](https://github.com/scipag/HardeningKitty) | audit mode in phase 1 (Windows) |
+| Linux settings audit | [Lynis](https://github.com/CISOfy/lynis) | `lynis audit system` in phase 1 (Linux) |
+| Industry baselines | [CIS Benchmarks](https://www.cisecurity.org/cis-benchmarks) | reference for "why" a setting matters |
+| Windows hardening scripts | [Harden-Windows-Security](https://github.com/HotCakeX/Harden-Windows-Security), [privacy.sexy](https://github.com/undergroundwires/privacy.sexy) | ⚠️ powerful, can break things — read, don't run blindly |
+| Personal checklist | [personal-security-checklist](https://github.com/Lissy93/personal-security-checklist) | accounts, devices, privacy |
+| Tools & services | [Privacy Guides](https://www.privacyguides.org) | choosing password managers, browsers, DNS… |
+| Routers | [RouterSecurity.org](https://routersecurity.org) | complete router checklist (phase 4) |
+| Secret scanning | [gitleaks](https://github.com/gitleaks/gitleaks), [trufflehog](https://github.com/trufflesecurity/trufflehog), [pre-commit](https://pre-commit.com) | phase 7 |
+
 ## License
 MIT — see [LICENSE](LICENSE).

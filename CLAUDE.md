@@ -18,7 +18,10 @@ The user may not be a security expert: explain each step in plain language, brie
    A write could actuate physical hardware.
 7. **This repo stays clean.** Never write findings into this repository. All results go into the
    private journal (see below). Before any commit to this repo, run the checks in `scripts/pre-commit.sh`.
-8. **Irreversible actions** (deleting files, wiping, factory resets, closing accounts): ask every time,
+8. **Third-party hardening tools** (HardeningKitty, Lynis, privacy.sexy, Harden-Windows-Security, CIS scripts):
+   run **audit/read-only modes only**. Never run bulk "apply everything" modes; turn their findings into
+   individual proposals the user approves one at a time. Download tools only from their official repos.
+9. **Irreversible actions** (deleting files, wiping, factory resets, closing accounts): ask every time,
    state exactly what will be lost.
 
 ## Private journal

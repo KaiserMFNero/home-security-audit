@@ -76,6 +76,19 @@ LLMNR/NetBIOS let anyone on the LAN trick Windows into sending password hashes (
 ## 8. SSH keys (if used)
 - Built-in OpenSSH: keys in `$HOME\.ssh`. Add a passphrase: `ssh-keygen -p -f $HOME\.ssh\id_ed25519`.
 
+## 9. Optional: full baseline audit with HardeningKitty (audit mode only)
+[HardeningKitty](https://github.com/scipag/HardeningKitty) checks hundreds of settings against
+Microsoft/CIS-style baselines. Use it to **find** gaps, then review them one by one — don't apply in bulk.
+```powershell
+# download the latest release ZIP from the official GitHub repo, extract, then in an elevated PowerShell:
+Set-ExecutionPolicy -Scope Process Bypass
+Import-Module .\HardeningKitty.psm1
+Invoke-HardeningKitty -Mode Audit -Log -Report
+```
+- The report (CSV) and log describe this machine in detail → keep them in the **private journal**, never in this repo.
+- Claude: summarise only findings with severity *Medium/High*, map each to the threat model, and propose
+  fixes individually. Do **not** use `-Mode HailMary` (applies everything at once).
+
 ## Concepts to study
 BitLocker & TPM, Secure Boot, least privilege & UAC, LLMNR/NBT-NS poisoning, SMBv1 (WannaCry),
 firewall profiles, Controlled Folder Access.

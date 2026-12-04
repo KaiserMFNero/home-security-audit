@@ -32,6 +32,8 @@ From inside you can't see what the Internet sees (NAT hairpin). Use another netw
 The ISP can manage the router remotely (updates, support). From the Internet port 7547 should be filtered.
 If you don't want the ISP to see your LAN: put **your own router behind** the ISP box.
 
+More router checks: [RouterSecurity.org](https://routersecurity.org) checklist.
+
 ## Concepts to study
 NAT, port forwarding, UPnP, stateful firewall, IPv6 without NAT, WPA2 vs WPA3, WPS PIN attack,
 nmap port states (open/closed/filtered), TR-069 & Mirai (2016).

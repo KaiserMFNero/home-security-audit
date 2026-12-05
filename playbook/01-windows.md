@@ -72,6 +72,12 @@ LLMNR/NetBIOS let anyone on the LAN trick Windows into sending password hashes (
 - `Get-CimInstance Win32_StartupCommand | Select Name,Command,Location`
 - Task Scheduler: non-Microsoft tasks you don't recognise.
 - Browser extensions: remove unknown/unused ones.
+- PowerShell history can hold passwords and tokens:
+  `Select-String -Path (Get-PSReadLineOption).HistorySavePath -Pattern 'password|token|secret|apikey' | Measure-Object`
+  — report the count, show matches masked, remove the lines after backing the file up into the encrypted container.
+- Software from unofficial sources (cracks, game repacks, tools from random repos): scan with Defender
+  (`Start-MpScan -ScanType CustomScan -ScanPath DIR`) without running anything, then re-check startup items and tasks.
+  See also `02-linux.md` §7b for the general checklist.
 
 ## 8. SSH keys (if used)
 - Built-in OpenSSH: keys in `$HOME\.ssh`. Add a passphrase: `ssh-keygen -p -f $HOME\.ssh\id_ed25519`.

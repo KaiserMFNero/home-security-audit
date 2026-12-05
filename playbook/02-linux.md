@@ -29,10 +29,36 @@ Commands for systemd-based distros; adapt package commands (pacman / apt / dnf).
 
 ## 6. Leftover credentials
 - Cloud CLIs: `~/.aws`, `~/.config/gcloud`, `~/.azure`, `~/.kube` — remove unused/invalid credentials.
-- `~/.netrc`, `.env` files, tokens in shell history (`grep -iE 'token|password|secret' ~/.*history` — show matches masked).
+- `~/.netrc`, `.env` files.
+- **Shell history** — check every shell, not only bash. fish keeps it in `~/.local/share/fish/fish_history`, not `~/.*history`:
+  ```sh
+  grep -ciE 'password|passwd|token|secret|api_key|authorization:|bearer |cookie:' \
+    ~/.bash_history ~/.zsh_history ~/.local/share/fish/fish_history 2>/dev/null
+  ```
+  Report counts and the commands involved with values masked. Typical finds: Wi-Fi passwords from
+  `nmcli device wifi connect … password …`, session cookies and `Authorization` headers pasted into `curl`.
+- Cleaning: back up the history file into the encrypted vault, then remove the matching entries.
+  For fish, `history delete` from a script may not remove everything: edit the file directly
+  (each entry starts with `- cmd:`) and check again afterwards. Then `sudo fstrim -v /home` (see Phase 3, secure deletion).
+- Avoid it next time: `nmcli --ask device wifi connect NAME` prompts for the password; in bash/zsh/fish
+  a command starting with a space is not saved (bash needs `HISTCONTROL=ignorespace`, zsh `setopt HIST_IGNORE_SPACE`).
 
 ## 7. Screen lock, firmware
-- Screen lock on idle; optional BIOS/UEFI password; Secure Boot if the distro supports it.
+- Screen lock on idle (5–10 min is reasonable for a laptop; check the idle daemon's config, e.g. `hypridle.conf`);
+  optional BIOS/UEFI password; Secure Boot if the distro supports it.
+
+## 7b. Software from unofficial sources
+Games, cracks, emulators/compatibility layers, tools from random repos: they run with **your user's rights**
+(under Wine too: drive `Z:` is your whole filesystem).
+- Inventory: what it is, where it came from (`git -C DIR remote -v`), whether you built it yourself.
+- Look before scanning: installers, `.bat`/`.ps1`/`.lnk`/`.scr` files or "run this first" notes are red flags.
+- Build scripts: download URLs pinned with SHA-256? Dependencies only from the official registry
+  (`grep '^source' Cargo.lock | sort | uniq -c`, `package-lock.json` `resolved`)?
+- Scan without running anything: `sudo freshclam` then `clamscan -r -i --max-filesize=300M DIR`.
+  0 detections lowers the risk, it does not prove the files are clean.
+- Persistence check: `~/.config/autostart`, `~/.config/systemd/user`, `systemctl --user list-timers`,
+  crontab, recently modified shell rc files, new files in `~/.local/bin`, unexpected outbound connections (`ss -tnp`).
+- Mitigation: close the encrypted vault while such software runs; delete old variants you no longer use.
 
 ## 8. Optional: full audit with Lynis
 [Lynis](https://github.com/CISOfy/lynis) checks hundreds of settings and prints warnings, suggestions
